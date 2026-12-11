@@ -5,7 +5,7 @@
 # inclusio
 
 **inclusio** is a pipeline for turning synchrotron micro-CT scans of amber inclusions into 3D models and photorealistic
-Gaussian-splat digital twins. This way, the raw volume data with sizes on the order of 50-100 GB per scan become accessible as a 3D model on browsers (with a new size on the order of 100 MB). 
+Gaussian-splat digital twins. This way, the raw volume data of each scan (with a on the order of 50-100 GB) is turned into a rendering that is accessible as a 3D model on browsers (with a new size on the order of 100 MB). 
 
 The pipeline is GUI-based and written in Python. It was developed for AMBCAT, the amber catalogue of scans recorded at
 the P05 imaging beamline (PETRA III, DESY), operated by Helmholtz-Zentrum Hereon. An overview of all scans processed with the pipeline can be found [on the project website](https://ambcat.science3d.org). The total volume of raw data used to generate the digital twins surpasses 1 PB.
