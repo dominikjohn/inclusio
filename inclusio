@@ -1,0 +1,17 @@
+#!/usr/bin/env zsh
+# Starts inclusio (AMBCAT): loads the environment (activate_environment.sh) and opens the main window.
+#
+#     ./inclusio                 from the repository folder
+#     /path/to/repo/inclusio     from anywhere; also works through a link, e.g.
+#                                ln -s /path/to/repo/inclusio ~/bin/inclusio
+#
+# Segmentation, meshing, rendering and splat training need a GPU node (on Maxwell: max-hzgg014).
+
+# folder of this file, links resolved
+HERE=${0:A:h}
+
+source "$HERE/activate_environment.sh"
+
+cd "$HERE/scripts" || exit 1
+
+exec python inclusio.py "$@"

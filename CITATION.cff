@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "inclusio: from synchrotron micro-CT scans of amber inclusions to Gaussian-splat digital twins"
+type: software
+version: 1.0.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/dominikjohn/inclusio"
+authors:
+  - family-names: John
+    given-names: Dominik
+    affiliation: Helmholtz-Zentrum Hereon
+  - family-names: Hammel
+    given-names: Jörg U.
+    affiliation: Helmholtz-Zentrum Hereon
+keywords:
+  - amber
+  - micro-CT
+  - synchrotron
+  - segmentation
+  - Gaussian splatting
+  - digital twin

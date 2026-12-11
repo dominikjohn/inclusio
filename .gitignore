@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
+*.part
+queue_*.txt
+# large mesh files, not for git
+meshes/
+ply-comparison/
+*.ply
+# Blender files and render tests
+blender-test/
+*.blend
+*.blend1
+# local notes
+CLAUDE.md
+HANDOFF*.md
+handoff/

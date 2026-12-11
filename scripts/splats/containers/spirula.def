@@ -1,0 +1,36 @@
+# Spirula Studio (gaussian splat training) for Maxwell: the Ubuntu build needs glibc 2.38, Maxwell
+# (RHEL 9.8) has 2.34, so it runs in this small Ubuntu 24.04 container. The GPU comes in with --nv,
+# the NVIDIA Vulkan driver is bound from the host (see spirula.sh).
+#
+# Build once (no admin rights needed with --fakeroot), in the tools folder:
+#     module load apptainer
+#     apptainer build --fakeroot spirula.sif <repo>/scripts/splats/containers/spirula.def
+# The Spirula binary is taken from SPIRULA_DIR below (unpacked Linux release).
+
+Bootstrap: docker
+From: ubuntu:24.04
+
+%files
+    /asap3/petra3/gpfs/common/p05/micro_phase/ambcat-tools/spirula-2026.10.16/spirula /opt/spirula/spirula
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    # unprivileged build (--fakeroot without subuid mapping): apt must not switch to its _apt user,
+    # setgroups is not allowed there ("E: setgroups 65534 failed" on Maxwell)
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/10sandbox-root
+    apt-get update
+    # what ldd showed on Maxwell: OpenMP, Vulkan loader, OpenGL (glvnd); vulkan-tools for vulkaninfo;
+    # X11 client libraries: the NVIDIA Vulkan driver (libGLX_nvidia, bound with --nv) needs libXext / libX11
+    apt-get install -y --no-install-recommends libgomp1 libvulkan1 libopengl0 libglvnd0 vulkan-tools \
+        libx11-6 libxext6 libxcb1 ca-certificates
+    rm -rf /var/lib/apt/lists/*
+    chmod 755 /opt/spirula/spirula
+
+%environment
+    export PATH=/opt/spirula:$PATH
+
+%runscript
+    exec /opt/spirula/spirula "$@"
+
+%labels
+    Description Spirula Studio 2026.10.16 (Linux, Vulkan) for the AMBCAT pipeline (inclusio)
