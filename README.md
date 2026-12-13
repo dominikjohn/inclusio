@@ -52,9 +52,9 @@ script folders on the module search path.
 - Blender 5.x (rendering; run headless by the scripts)
 - Spirula Studio (splat training), Apptainer to build its container
 
-On the DESY Maxwell cluster Inclusio runs as it is: `activate_environment.sh` loads the modules and the
+On the DESY Maxwell cluster, `activate_environment.sh` loads the modules and the
 shared environment in `/asap3/petra3/gpfs/common/p05/micro_phase/` (`inclusio-env`, extra packages in
-`ambcat-pylibs`); Blender and Spirula Studio are taken from `ambcat-tools` there. Paths to the beamtime data
+`ambcat-pylibs`). Blender and Spirula Studio are loaded from `ambcat-tools` there. Paths to the beamtime data
 and the GPU node (`max-hzgg014`) are set at the top of the scripts and in the launcher's Settings. Elsewhere,
 set `INCLUSIO_ENV` to a conda environment with the packages above (and `INCLUSIO_PYLIBS` if some are
 installed outside it).
@@ -84,7 +84,7 @@ Each script also runs on its own after `source activate_environment.sh`, e.g.
   </picture>
 </p>
 
-inclusio was developed at Helmholtz-Zentrum Hereon for AMBCAT. The scans were recorded at P05, the imaging
+Inclusio was developed at Helmholtz-Zentrum Hereon for AMBCAT. The scans were recorded at P05, the imaging
 beamline operated by Hereon at the PETRA III storage ring at DESY. AMBCAT is an
 [OSCARS project](https://oscars-project.eu/projects/ambcat-digital-amber-catalogue).
 
@@ -98,10 +98,10 @@ programme under grant agreement No. 101129751.
 
 ## Licence
 
-inclusio is released under the MIT licence (`LICENSE`). The bundled Spirula Studio viewer in
+Inclusio is released under the MIT licence (`LICENSE`). The bundled Spirula Studio viewer in
 `scripts/splats/splat_viewer/` is a third-party component under GPLv3 (`scripts/splats/splat_viewer/LICENSE`).
 The logos in `docs/logos/` (AMBCAT, Hereon, DESY, OSCARS, EU emblem) are not covered by the MIT licence.
 
 ## Citation
 
-If you use inclusio, please cite the software (`CITATION.cff`, Zenodo DOI) and the AMBCAT data descriptor.
+If you use Inclusio, please cite the software (`CITATION.cff`, Zenodo DOI) and the AMBCAT data descriptor.
