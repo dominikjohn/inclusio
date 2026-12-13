@@ -2,9 +2,9 @@
   <img src="docs/logos/ambcat_logo.png" alt="AMBCAT" height="110">
 </p>
 
-# inclusio
+# Inclusio
 
-**inclusio** is a pipeline for turning synchrotron micro-CT scans of amber inclusions into 3D models and photorealistic
+**Inclusio** is a pipeline for turning synchrotron micro-CT scans of amber inclusions into 3D models and photorealistic
 Gaussian-splat digital twins. This way, the raw volume data of each scan (with a on the order of 50-100 GB) is turned into a rendering that is accessible as a 3D model on browsers (with a new size on the order of 100 MB). 
 
 The pipeline is GUI-based and written in Python. It was developed for AMBCAT, the amber catalogue of scans recorded at
@@ -52,7 +52,7 @@ script folders on the module search path.
 - Blender 5.x (rendering; run headless by the scripts)
 - Spirula Studio (splat training), Apptainer to build its container
 
-On the DESY Maxwell cluster inclusio runs as it is: `activate_environment.sh` loads the modules and the
+On the DESY Maxwell cluster Inclusio runs as it is: `activate_environment.sh` loads the modules and the
 shared environment in `/asap3/petra3/gpfs/common/p05/micro_phase/` (`inclusio-env`, extra packages in
 `ambcat-pylibs`); Blender and Spirula Studio are taken from `ambcat-tools` there. Paths to the beamtime data
 and the GPU node (`max-hzgg014`) are set at the top of the scripts and in the launcher's Settings. Elsewhere,
